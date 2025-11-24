@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { LayoutDashboard, Users, Calculator, FileText, Settings, LogOut } from 'lucide-react';
+import { LayoutDashboard, Users, Calculator, FileText, Settings, LogOut, Clock } from 'lucide-react'; // Added Clock
 import { useAuth } from '@/features/auth/useAuth';
 
 export function AppLayout({ children }) {
@@ -36,6 +36,7 @@ export function AppLayout({ children }) {
         <nav className="flex-1 px-4 space-y-2">
           <NavItem to="/" icon={LayoutDashboard} label="Overblik" />
           <NavItem to="/projects" icon={FileText} label="Sager" />
+          <NavItem to="/time" icon={Clock} label="Timeregistrering" /> {/* NEW */}
           <NavItem to="/expenses" icon={Calculator} label="Udgifter" />
           <NavItem to="/employees" icon={Users} label="Medarbejdere" />
           <NavItem to="/settings" icon={Settings} label="Indstillinger" />

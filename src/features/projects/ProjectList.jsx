@@ -1,7 +1,10 @@
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 import { MapPin, User, ChevronRight, Phone, Mail } from 'lucide-react';
 
 export function ProjectList({ projects }) {
+  const navigate = useNavigate();
+
   if (projects.length === 0) {
     return (
       <div className="text-center p-12 bg-slate-50 rounded-xl border border-dashed border-slate-300">
@@ -10,11 +13,8 @@ export function ProjectList({ projects }) {
     );
   }
 
-  // Helper to format address nicely
   const getAddressString = (p) => {
-    // If we have the new split format
     if (p.street) return `${p.street}, ${p.zip} ${p.city}`;
-    // Fallback for old data
     return p.address || "Ingen adresse";
   };
 
@@ -36,7 +36,7 @@ export function ProjectList({ projects }) {
               <tr 
                 key={project.id} 
                 className="hover:bg-slate-50 transition-colors cursor-pointer group"
-                onClick={() => alert("Vi bygger 'Sag Detaljer' i næste trin!")}
+                onClick={() => navigate(`/projects/${project.id}`)}
               >
                 <td className="px-6 py-4 font-mono text-sm text-slate-500 align-top pt-5">
                   {project.projectNumber}
@@ -44,13 +44,13 @@ export function ProjectList({ projects }) {
                 <td className="px-6 py-4 align-top">
                   <p className="font-semibold text-slate-800 text-base">{project.name}</p>
                   
-                  {/* Google Maps Link */}
+                  {/* Google Maps Link (Stops row click propagation) */}
                   <a 
                     href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(getAddressString(project))}`}
                     target="_blank" 
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 text-xs text-slate-500 mt-1 hover:text-piblo-blue hover:underline transition-colors p-1 -ml-1 rounded"
-                    onClick={(e) => e.stopPropagation()} // Don't trigger row click
+                    onClick={(e) => e.stopPropagation()} 
                   >
                     <MapPin size={14} className="text-piblo-blue" />
                     {getAddressString(project)}
